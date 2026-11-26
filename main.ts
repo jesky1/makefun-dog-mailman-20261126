@@ -16,8 +16,18 @@ export const LINE =
 // The gate allows 1..200 characters and exactly one line: refuse to write
 // an invalid entry rather than ship a file the judge never sees. Also
 // refuse leading/trailing whitespace — a stray space would count against
-// the 200-character budget and look sloppy on the bounty page.
-if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n") || LINE !== LINE.trim()) {
+// the 200-character budget and look sloppy on the bounty page — and any
+// double space, which would waste characters on nothing. The line must
+// stay on-brief: it names the mailman (postman) and the dog's own action.
+if (
+  LINE.length < 1 ||
+  LINE.length > 200 ||
+  LINE.includes("\n") ||
+  LINE !== LINE.trim() ||
+  LINE.includes("  ") ||
+  !/postman/i.test(LINE) ||
+  !/bark/i.test(LINE)
+) {
   console.error(`invalid entry: ${LINE.length} chars`);
   process.exit(1);
 }
