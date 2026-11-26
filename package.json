@@ -1,0 +1,1 @@
+{"description":"One funny one-line review a dog gives the mailman, for make.fun: the dog barks, the mailman flinches, the letters fall — and for one glorious second the dog is the postman","license":"MIT","name":"makefun-dog-mailman-20261126","private":true,"scripts":{"start":"node main.ts","test":"node --test main.test.ts"},"type":"module","version":"1.0.0"}
